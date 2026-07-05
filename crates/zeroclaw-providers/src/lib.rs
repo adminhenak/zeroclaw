@@ -42,6 +42,7 @@ pub mod router;
 pub(crate) mod stream_guard;
 pub mod telnyx;
 pub mod traits;
+pub mod tool_args;
 
 pub use dispatch::{ProviderDispatch, ProviderDispatchRef};
 

@@ -328,7 +328,7 @@ impl CopilotModelProvider {
                             kind: Some("function".to_string()),
                             function: NativeFunctionCall {
                                 name: tool_call.name,
-                                arguments: tool_call.arguments,
+                                arguments: crate::tool_args::sanitize_tool_arguments(&tool_call.arguments),
                             },
                         })
                         .collect::<Vec<_>>();

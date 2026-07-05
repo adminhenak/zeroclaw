@@ -265,7 +265,7 @@ impl OpenRouterModelProvider {
                             kind: Some("function".to_string()),
                             function: NativeFunctionCall {
                                 name: tc.name,
-                                arguments: tc.arguments,
+                                arguments: crate::tool_args::sanitize_tool_arguments(&tc.arguments),
                             },
                         })
                         .collect::<Vec<_>>();

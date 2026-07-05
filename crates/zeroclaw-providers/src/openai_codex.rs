@@ -426,7 +426,7 @@ pub(crate) fn build_responses_input(messages: &[ChatMessage]) -> (String, Vec<Va
                             "type": "function_call",
                             "call_id": call.id,
                             "name": call.name,
-                            "arguments": call.arguments,
+                            "arguments": crate::tool_args::sanitize_tool_arguments(&call.arguments),
                         }));
                     }
                 } else if !msg.content.trim().is_empty() {
