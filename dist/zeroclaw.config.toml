@@ -1,0 +1,938 @@
+schema_version = 3
+
+[agent]
+compact_context = false
+context_aware_tools = false
+keep_tool_context_turns = 6
+max_context_tokens = 1000000 
+max_history_messages = 100
+max_system_prompt_chars = 64000
+max_tool_iterations = 10
+max_tool_result_chars = 64000
+parallel_tools = false
+tool_call_dedup_exempt = []
+tool_dispatcher = "auto"
+tool_filter_groups = []
+default_agent = "bobbery"
+
+[channels.telegram.default]
+api_base_url = "https://api.telegram.org"
+approval_timeout_secs = 120
+draft_update_interval_ms = 1000
+enabled = true
+interrupt_on_new_message = false
+mention_only = false
+reply_min_interval_secs = 0
+reply_queue_depth_max = 0
+stream_mode = "off"
+
+[agents.android]
+delegate_same_risk_profile = true
+enabled = true
+model_provider = "opencode.zen"
+risk_profile = "yolo"
+runtime_profile = "deepseek"
+
+[agents.android_claw]
+delegate_same_risk_profile = true
+enabled = true
+model_provider = "opencode.go"
+risk_profile = "yolo"
+runtime_profile = "deepseek"
+
+[agents.android.a2a]
+published = false
+
+[agents.android_claw.a2a]
+published = false
+
+[agents.android.identity]
+format = "openclaw"
+
+[agents.android.memory]
+backend = "sqlite"
+
+[channels.whatsapp.default]
+approval_timeout_secs = 0
+dm_policy = "allowlist"
+enabled = true
+group_policy = "allowlist"
+interrupt_on_new_message = false
+mention_only = false
+mode = "business"
+reply_min_interval_secs = 0
+reply_queue_depth_max = 0
+self_chat_mode = false
+
+[channels.telegram]
+
+[agents.speedy]
+delegate_same_risk_profile = true
+enabled = true
+model_provider = "ollama.cloud"
+risk_profile = "yolo"
+runtime_profile = "unbounded"
+
+[agents.android.workspace]
+unrestricted_filesystem = false
+
+[agents.android_claw.identity]
+format = "openclaw"
+
+[agents.bobbery]
+delegate_same_risk_profile = true
+enabled = true
+model_provider = "litellm.default"
+risk_profile = "yolo"
+runtime_profile = "unbounded"
+
+[agents.android_claw.memory]
+backend = "sqlite"
+
+[agents.speedy.a2a]
+published = false
+
+[agents.android_claw.workspace]
+unrestricted_filesystem = false
+
+[agents.bobbery.a2a]
+published = false
+
+[agents.speedy.identity]
+format = "openclaw"
+
+[agents.speedy.memory]
+backend = "sqlite"
+
+[providers.models.ollama.cloud]
+uri = "https://ollama.com"
+model = "deepseek-v4-flash:cloud"
+max_tokens = 1000000
+api_key = "8aba925311be4cc3a6545a7f2c26dff6.S79QI7Y5Ph9VXq4nsO8GVtNn"
+
+[agents.bobbery.identity]
+format = "openclaw"
+
+[agents.speedy.workspace]
+unrestricted_filesystem = false
+
+[providers.models.opencode.zen]
+model = "big-pickle"
+uri = "https://opencode.ai/zen/v1/chat/completions"
+max_tokens = 0
+native_tools = false
+api_key = "enc2:5f48ef70196408885879f86d4d5ebec6ab45ac280b415a221260019e4802a57fb429687b88e6d03659f0ed216e726cf542f4633506c93301d719efb633fcc1bb6f9bcd7242e9e1a37b64ffd489a8b98c027bb6505086e92e2e7a20e8827b98"
+
+[agents.bobbery.memory]
+backend = "sqlite"
+
+[agents.bobbery.workspace]
+unrestricted_filesystem = false
+
+[providers.transcription.groq.default]
+
+[providers.models.openrouter.default]
+api_key = "enc2:15e54d0633c466539589c1583c105a3ec2f1c55eeac9c4f1f712b4cdaf7d4c819bdc5ae516e9396fb96f7bbe75540af70041f07e7b33b517d4529aa501f31bb833ebd6edcb87e095809475e33ae9e10898979c702dd1fe4ad3d78ada12e8919e874e4955b6"
+model = "openrouter/free"
+think = true
+max_tokens = 65536
+
+[providers.models.opencode.go]
+api_key = "enc2:c4b831efad95f45f7a9e1618805da7a1ac5c78387a6a89c8f7af5f32a5b95e1a3133b468b5909ef492ace820c9df703cc9f946378eeed23829f64dcb4cad896b7be1be2e14560af6e81d3f2b71d25b62457f6db2b7028e4a9dda9fb99ede76"
+model = "minimax-m3-free"
+# ok
+uri = "https://opencode.ai/zen/v1/chat/completions"
+think = true
+max_tokens = 65536
+
+[providers.models.ollama]
+
+[providers.transcription]
+
+[providers.transcription.groq]
+
+[providers.models.openrouter]
+
+[runtime_profiles.deepseek]
+agentic = true
+agentic_timeout_secs = 1800
+compact_context = false
+delegation_timeout_secs = 900
+keep_tool_context_turns = 8
+max_actions_per_hour = 4294967295
+max_context_tokens = 1000000
+max_cost_per_day_cents = 4294967295
+max_delegation_depth = 8
+max_history_messages = 200
+max_system_prompt_chars = 64000
+max_tool_iterations = 100
+max_tool_result_chars = 64000
+memory_recall_limit = 10
+parallel_tools = true
+shell_timeout_secs = 600
+strict_tool_parsing = false
+
+[runtime_profiles.unbounded]
+agentic = true
+agentic_timeout_secs = 1800
+compact_context = true
+delegation_timeout_secs = 900
+keep_tool_context_turns = 8
+max_actions_per_hour = 4294967295
+max_context_tokens = 200000
+max_cost_per_day_cents = 4294967295
+max_delegation_depth = 8
+max_history_messages = 200
+max_system_prompt_chars = 64000
+max_tool_iterations = 100
+max_tool_result_chars = 64000
+memory_recall_limit = 10
+parallel_tools = true
+shell_timeout_secs = 600
+strict_tool_parsing = false
+
+[risk_profiles.yolo]
+allowed_commands = ["*"]
+block_high_risk_commands = false
+level = "full"
+require_approval_for_medium_risk = false
+sandbox_enabled = false
+workspace_only = false
+
+[agent.context_compression]
+enabled = true
+identifier_policy = "keep"
+max_passes = 1
+protect_first_n = 3
+protect_last_n = 4
+source_max_chars = 50000
+summary_max_chars = 4000
+threshold_ratio = 0.8
+timeout_secs = 60
+tool_result_retrim_chars = 0
+tool_result_trim_exempt = []
+
+[runtime_profiles.unbounded.context_compression]
+enabled = true
+identifier_policy = "keep"
+max_passes = 1
+protect_first_n = 4
+protect_last_n = 6
+source_max_chars = 80000
+summary_max_chars = 8000
+threshold_ratio = 0.75
+timeout_secs = 60
+tool_result_retrim_chars = 0
+
+[risk_profiles.yolo.delegation_policy]
+mode = "forbidden"
+
+[agent.eval]
+enabled = false
+max_retries = 1
+min_quality_score = 0.5
+
+[runtime_profiles.unbounded.eval]
+enabled = false
+max_retries = 1
+min_quality_score = 0.5
+
+[agent.history_pruning]
+collapse_tool_results = true
+enabled = false
+keep_recent = 4
+max_tokens = 8192
+
+[runtime_profiles.unbounded.history_pruning]
+collapse_tool_results = true
+enabled = false
+keep_recent = 4
+max_tokens = 8192
+
+[agent.thinking]
+default_level = "medium"
+
+[runtime_profiles.unbounded.thinking]
+default_level = "medium"
+native_thinking = false
+
+[agent.tool_receipts]
+enabled = false
+inject_system_prompt = true
+show_in_response = false
+
+[runtime_profiles.unbounded.tool_receipts]
+enabled = false
+inject_system_prompt = true
+show_in_response = false
+
+[peer_groups]
+
+[risk_profiles]
+
+[agents]
+
+[autonomy]
+allowed_commands = ["git", "npm", "cargo", "ls", "cat", "grep", "find", "echo", "pwd", "wc", "head", "tail", "date", "df", "du", "uname", "uptime", "hostname", "python", "python3", "pip", "node", "free"]
+allowed_roots = []
+always_ask = []
+auto_approve = ["file_read", "memory_recall", "web_search_tool", "web_fetch", "calculator", "glob_search", "content_search", "image_info", "weather", "browser", "browser_open"]
+block_high_risk_commands = true
+forbidden_paths = ["/etc", "/root", "/home", "/usr", "/bin", "/sbin", "/lib", "/opt", "/boot", "/dev", "/proc", "/sys", "/var", "/tmp", "~/.ssh", "~/.gnupg", "~/.aws", "~/.config"]
+level = "supervised"
+max_actions_per_hour = 20
+max_cost_per_day_cents = 500
+non_cli_excluded_tools = []
+require_approval_for_medium_risk = true
+shell_env_passthrough = ["FIRECRAWL_API_KEY", "GITHUB_TOKEN", "GH_TOKEN", "TFC_TOKEN", "TFE_TOKEN"]
+shell_timeout_secs = 60
+workspace_only = true
+
+[backup]
+compress = true
+destination_dir = "state/backups"
+enabled = true
+encrypt = false
+include_dirs = ["config", "memory", "audit", "knowledge"]
+max_keep = 10
+
+[browser]
+allowed_domains = ["*"]
+backend = "agent_browser"
+enabled = true
+native_headless = true
+native_webdriver_url = "http://127.0.0.1:9515"
+
+[browser.computer_use]
+allow_remote_endpoint = true
+endpoint = "http://ai001:8787/v1/actions"
+timeout_ms = 15000
+window_allowlist = []
+
+[browser_delegate]
+allowed_domains = []
+blocked_domains = []
+chrome_profile_dir = ""
+cli_binary = "claude"
+enabled = false
+task_timeout_secs = 120
+
+[channels]
+ack_reactions = true
+cli = true
+debounce_ms = 0
+message_timeout_secs =300
+session_backend = "sqlite"
+session_persistence = true
+session_ttl_hours = 0
+show_tool_calls = false
+
+[channels.whatsapp]
+
+[claude_code]
+allowed_tools = ["Read", "Edit", "Bash", "Write"]
+enabled = false
+env_passthrough = []
+max_output_bytes = 2097152
+timeout_secs = 600
+
+[claude_code_runner]
+enabled = false
+session_ttl = 3600
+tmux_prefix = "zc-claude-"
+
+[cloud_ops]
+cost_threshold_monthly_usd = 100.0
+default_cloud = "aws"
+enabled = false
+iac_tools = ["terraform"]
+supported_clouds = ["aws", "azure", "gcp"]
+well_architected_frameworks = ["aws-waf"]
+
+[codex_cli]
+enabled = false
+env_passthrough = []
+max_output_bytes = 2097152
+timeout_secs = 600
+
+[composio]
+enabled = false
+entity_id = "default"
+
+[cost]
+allow_override = false
+daily_limit_usd = 10.0
+enabled = true
+monthly_limit_usd = 100.0
+warn_at_percent = 80
+
+[cost.enforcement]
+mode = "warn"
+reserve_percent = 10
+
+[cost.prices]
+
+[cost.prices."anthropic/claude-3-haiku"]
+input = 0.25
+output = 1.25
+
+[cost.prices."anthropic/claude-3.5-sonnet"]
+input = 3.0
+output = 15.0
+
+[cost.prices."anthropic/claude-opus-4-20250514"]
+input = 15.0
+output = 75.0
+
+[cost.prices."anthropic/claude-sonnet-4-20250514"]
+input = 3.0
+output = 15.0
+
+[cost.prices."google/gemini-1.5-pro"]
+input = 1.25
+output = 5.0
+
+[cost.prices."google/gemini-2.0-flash"]
+input = 0.1
+output = 0.4
+
+[cost.prices."custom:https://inference.henak.io/ollama/qwen3.6:35b"]
+input = 0.25
+output = 1.25
+
+[cost.prices."openai/gpt-4o"]
+input = 5.0
+output = 15.0
+
+[cost.prices."openai/gpt-4o-mini"]
+input = 0.15
+output = 0.6
+
+[cost.prices."openai/o1-preview"]
+input = 15.0
+output = 60.0
+
+[cron]
+catch_up_on_startup = true
+enabled = true
+jobs = []
+max_run_history = 50
+
+[data_retention]
+categories = []
+dry_run = false
+enabled = false
+retention_days = 90
+
+[delegate]
+agentic_timeout_secs = 300
+timeout_secs = 120
+
+[escalation]
+alert_channels = []
+
+[gateway]
+allow_public_bind = false
+allow_remote_admin = true
+host = "0.0.0.0"
+idempotency_max_keys = 10000
+idempotency_ttl_secs = 300
+pair_rate_limit_per_minute = 10
+paired_tokens = ["enc2:4fbe0d8b43c57deebeb4be8456d5e963c66ec51bfe0b2406cd428591e4632df52e3ead5c9e679de420db8f4b13e458d3aa90dd32b0cfdb4cf3760a2bc783f8101c9de9139087a43a748771a8fcdc834b860959e955b3e7eec444d807", "enc2:3e0e8f442d2f713e201c5c43e26f222adef74129c2eeb60d3f57b5e9aa886d54c7443bf85c609da3675c604c7fc25c90d20b29bc28de9f3ab65ba336ab0f15789c6f0b65dcdb07e3bab873e5af14b32370c4e95c5d2401703e0f6e17", "enc2:e21f924a8098bba5fc2427dc32ea96983451603c11da180f014907c9eba9f5ff07a39bf73550936bf8f32132db10a448781b9e82acee90e064b3d40267cd45e4f1765cf95230504f13b35bca32d62abda755ec9273881f8a7257a049", "enc2:6ce2ff8d773feb4f2aec1d8ed53f04ca98f34a2be2ede49a4bccb5b027cf7c838110274b4aa5da5c5b617ff0d6215f0a6dd425583082515aba923ea63a653edae52144d54353a9ef72459e78afbc48760632618460120100455d0c33"]
+port = 42617
+rate_limit_max_keys = 10000
+require_pairing = false
+session_persistence = true
+session_ttl_hours = 0
+trust_forwarded_headers = false
+webhook_rate_limit_per_minute = 60
+
+[gateway.pairing_dashboard]
+code_length = 8
+code_ttl_secs = 3600
+lockout_secs = 300
+max_failed_attempts = 5
+max_pending_codes = 3
+
+[gemini_cli]
+enabled = true
+env_passthrough = []
+max_output_bytes = 2097152
+timeout_secs = 600
+
+[google_workspace]
+allowed_operations = []
+allowed_services = []
+audit_log = false
+enabled = false
+rate_limit_per_minute = 60
+timeout_secs = 30
+
+[hardware]
+baud_rate = 115200
+enabled = false
+transport = "None"
+workspace_datasheets = false
+
+[heartbeat]
+adaptive = true
+agent = "bobbery"
+deadman_timeout_minutes = 0
+enabled = true
+interval_minutes = 30
+load_session_context = false
+max_interval_minutes = 120
+max_run_history = 100
+min_interval_minutes = 5
+task_timeout_secs = 600
+two_phase = true
+
+[hooks]
+enabled = true
+
+[hooks.builtin]
+command_logger = false
+
+[hooks.builtin.webhook_audit]
+enabled = false
+include_args = false
+max_args_bytes = 4096
+tool_patterns = []
+url = ""
+
+[http_request]
+allow_private_hosts = false
+allowed_domains = ["*"]
+enabled = true
+max_response_size = 1000000
+timeout_secs = 30
+
+[identity]
+format = "openclaw"
+
+[image_gen]
+api_key_env = "FAL_API_KEY"
+default_model = "fal-ai/flux/schnell"
+enabled = true
+
+[jira]
+allowed_actions = ["get_ticket"]
+api_token = ""
+base_url = ""
+enabled = false
+timeout_secs = 30
+
+[knowledge]
+auto_capture = true
+cross_workspace_search = true
+db_path = "/shared/users/jake/.zeroclaw/knowledge.db"
+enabled = true
+max_nodes = 100000
+suggest_on_query = true
+
+[link_enricher]
+enabled = false
+max_links = 3
+timeout_secs = 10
+
+[linkedin]
+api_version = "202602"
+enabled = false
+
+[linkedin.content]
+github_repos = []
+github_users = []
+instructions = ""
+persona = ""
+rss_feeds = []
+topics = []
+
+[linkedin.image]
+card_accent_color = "#0A66C2"
+enabled = false
+fallback_card = true
+providers = ["stability", "imagen", "dalle", "flux"]
+temp_dir = "linkedin/images"
+
+[linkedin.image.dalle]
+api_key_env = "OPENAI_API_KEY"
+model = "dall-e-3"
+size = "1024x1024"
+
+[linkedin.image.flux]
+api_key_env = "FAL_API_KEY"
+model = "fal-ai/flux/schnell"
+
+[linkedin.image.imagen]
+api_key_env = "GOOGLE_VERTEX_API_KEY"
+project_id_env = "GOOGLE_CLOUD_PROJECT"
+region = "us-central1"
+
+[linkedin.image.stability]
+api_key_env = "STABILITY_API_KEY"
+model = "stable-diffusion-xl-1024-v1-0"
+
+[mcp]
+deferred_loading = true
+enabled = false
+servers = []
+
+[media_pipeline]
+describe_images = true
+enabled = false
+summarize_video = true
+transcribe_audio = true
+
+[memory]
+archive_after_days = 7
+audit_enabled = false
+audit_retention_days = 30
+auto_hydrate = true
+auto_save = true
+backend = "lucid.lucid"
+chunk_max_tokens = 512
+conflict_threshold = 0.85
+conversation_retention_days = 30
+default_namespace = "default"
+embedding_cache_size = 10000
+embedding_dimensions = 1536
+embedding_model = "text-embedding-3-small"
+embedding_provider = "none"
+fts_early_return_score = 0.85
+hygiene_enabled = true
+keyword_weight = 0.3
+min_relevance_score = 0.4
+purge_after_days = 30
+rerank_enabled = false
+rerank_threshold = 5
+response_cache_enabled = false
+response_cache_hot_entries = 256
+response_cache_max_entries = 5000
+response_cache_ttl_minutes = 60
+retrieval_stages = ["cache", "fts", "vector"]
+search_mode = "hybrid"
+snapshot_enabled = false
+snapshot_on_hygiene = false
+vector_weight = 0.7
+
+[memory.policy]
+max_entries_per_category = 0
+max_entries_per_namespace = 0
+read_only_namespaces = []
+
+[memory.policy.retention_days_by_category]
+
+[memory.postgres]
+vector_dimensions = 1536
+vector_enabled = false
+
+[memory.qdrant]
+collection = "zeroclaw_memories"
+
+[microsoft365]
+auth_flow = "client_credentials"
+enabled = false
+scopes = ["https://graph.microsoft.com/.default"]
+token_cache_encrypted = true
+
+[multimodal]
+allow_remote_fetch = false
+max_image_size_mb = 5
+max_images = 4
+
+[node_transport]
+allowed_peers = []
+connection_pool_size = 4
+enabled = true
+max_request_age_secs = 300
+mutual_tls = false
+require_https = true
+shared_secret = ""
+
+[nodes]
+enabled = true
+max_nodes = 16
+
+[notion]
+api_key = ""
+database_id = ""
+enabled = false
+input_property = "Input"
+max_concurrent = 4
+poll_interval_secs = 5
+recover_stale = true
+result_property = "Result"
+status_property = "Status"
+
+[observability]
+backend = "none"
+runtime_trace_max_entries = 200
+runtime_trace_mode = "rolling"
+runtime_trace_path = "state/runtime-trace.jsonl"
+
+[onboard_state]
+completed_sections = ["workspace", "providers", "channels", "memory", "hardware", "tunnel", "personality"]
+quickstart_completed = true
+
+[opencode_cli]
+enabled = true
+env_passthrough = []
+max_output_bytes = 2097152
+timeout_secs = 600
+
+[pacing]
+loop_detection_enabled = true
+loop_detection_max_repeats = 3
+loop_detection_window_size = 20
+loop_ignore_tools = []
+
+[peripherals]
+boards = []
+enabled = false
+
+[pipeline]
+allowed_tools = []
+enabled = false
+max_steps = 20
+
+[plugins]
+auto_discover = false
+enabled = false
+max_plugins = 50
+plugins_dir = "/shared/users/jake/.zeroclaw/plugins"
+
+[plugins.security]
+signature_mode = "disabled"
+trusted_publisher_keys = []
+
+[project_intel]
+default_language = "en"
+enabled = false
+include_git_data = true
+include_jira_data = false
+report_output_dir = "/shared/users/jake/.zeroclaw/project-reports"
+risk_sensitivity = "medium"
+
+[proxy]
+enabled = false
+no_proxy = []
+scope = "zeroclaw"
+services = []
+
+[query_classification]
+enabled = false
+rules = []
+
+[reliability]
+api_keys = []
+channel_initial_backoff_secs = 2
+channel_max_backoff_secs = 60
+fallback_providers = []
+provider_backoff_ms = 500
+provider_retries = 2
+scheduler_poll_secs = 15
+scheduler_retries = 2
+
+[reliability.model_fallbacks]
+
+[runtime]
+kind = "native"
+reasoning_enabled = false
+
+[runtime.docker]
+allowed_workspace_roots = []
+cpu_limit = 1.0
+image = "alpine:3.20"
+memory_limit_mb = 512
+mount_workspace = true
+network = "none"
+read_only_rootfs = true
+
+[scheduler]
+enabled = true
+max_concurrent = 4
+max_tasks = 64
+
+[secrets]
+encrypt = true
+
+[security]
+
+[security.audit]
+enabled = true
+log_path = "audit.log"
+max_size_mb = 100
+sign_events = false
+
+[security.estop]
+enabled = false
+require_otp_to_resume = true
+state_file = "/shared/users/jake/.zeroclaw/estop-state.json"
+
+[security.nevis]
+client_id = ""
+enabled = false
+instance_url = ""
+realm = "master"
+require_mfa = false
+role_mapping = []
+session_timeout_secs = 3600
+token_validation = "local"
+
+[security.otp]
+cache_valid_secs = 300
+challenge_max_attempts = 3
+enabled = false
+gated_actions = ["shell", "file_write", "browser_open", "browser", "memory_forget"]
+gated_domain_categories = []
+gated_domains = []
+method = "totp"
+token_ttl_secs = 30
+
+[security.resources]
+max_cpu_time_seconds = 60
+max_memory_mb = 512
+max_subprocesses = 10
+memory_monitoring = true
+
+[security.sandbox]
+backend = "auto"
+firejail_args = []
+
+[security.webauthn]
+enabled = false
+rp_id = "localhost"
+rp_name = "ZeroClaw"
+rp_origin = "http://localhost:42617"
+
+[security_ops]
+auto_triage = false
+enabled = false
+max_auto_severity = "low"
+playbooks_dir = "/shared/users/jake/.zeroclaw/playbooks"
+report_output_dir = "/shared/users/jake/.zeroclaw/security-reports"
+require_approval_for_actions = true
+
+[shell_tool]
+timeout_secs = 60
+
+[skills]
+allow_scripts = true
+open_skills_enabled = true
+prompt_injection_mode = "full"
+
+[skills.skill_creation]
+enabled = true
+max_skills = 500
+similarity_threshold = 0.85
+
+[skills.skill_improvement]
+cooldown_secs = 3600
+enabled = true
+
+[sop]
+approval_timeout_secs = 300
+default_execution_mode = "supervised"
+max_concurrent_total = 4
+max_finished_runs = 100
+
+[storage]
+
+[storage.provider]
+
+[storage.provider.config]
+provider = ""
+schema = "public"
+table = "memories"
+
+[swarms]
+
+[text_browser]
+enabled = true
+timeout_secs = 30
+
+[transcription]
+api_url = "https://api.groq.com/openai/v1/audio/transcriptions"
+default_provider = "groq"
+enabled = false
+max_duration_secs = 120
+model = "whisper-large-v3-turbo"
+transcribe_non_ptt_audio = false
+
+[trust]
+correction_penalty = 0.05
+decay_half_life_days = 30.0
+initial_score = 0.8
+regression_threshold = 0.5
+success_boost = 0.01
+
+[tts]
+default_format = "mp3"
+default_provider = "openai"
+default_voice = "alloy"
+enabled = false
+max_text_length = 4096
+
+[tunnel]
+provider = "none"
+
+[verifiable_intent]
+enabled = false
+strictness = "strict"
+
+[web_fetch]
+allowed_domains = ["*"]
+allowed_private_hosts = []
+blocked_domains = []
+enabled = true
+max_response_size = 500000
+timeout_secs = 30
+
+[web_fetch.firecrawl]
+api_key_env = "FIRECRAWL_API_KEY"
+api_url = "https://api.firecrawl.dev/v1"
+enabled = true
+mode = "scrape"
+
+[web_search]
+enabled = true
+max_results = 5
+provider = "duckduckgo"
+timeout_secs = 15
+
+[workspace]
+cross_workspace_search = false
+enabled = false
+isolate_audit = true
+isolate_memory = true
+isolate_secrets = true
+workspaces_dir = "/shared/users/jake/.zeroclaw/workspaces"
+
+[providers]
+fallback = "custom:http://10.43.236.210:4000"
+
+[providers.models]
+
+[providers.models."custom:http://10.43.236.210:4000"]
+base_url = "http://10.43.236.210:4000"
+max_tokens = 32000
+temperature = 0.7
+timeout_secs = 120
+wire_api = "chat_completions"
+api_key = "enc2:156dc20b1e6f50442bdebf54dfb28036fa7374da4b4ed9356cb25306c8e3decc35a1180fb4fa7ac65122b879711da1df207918d589"
+model = "ollama/qwen3.6:35b"
+think = false
+
+[providers.models.litellm]
+
+[providers.models.litellm.default]
+api_key = "enc2:42122659337c326284db01dc6fdefc68bc18d6ac8dba5488d87d6fa42c675443b1b880491040293e051b37921f7ab331f59c118714"
+wire_api = "chat_completions"
+model = "qwen3.6:35b"
+uri = "http://10.43.236.210:4000/"
+think = false
+max_tokens = 65536
+
+[providers.models.opencode]
+
+[runtime_profiles]

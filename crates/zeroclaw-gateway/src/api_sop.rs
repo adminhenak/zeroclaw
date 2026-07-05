@@ -59,11 +59,11 @@ fn authorize(
             crate::api::require_auth(state, headers)?;
             Ok(ApprovalPrincipal::http(None))
         }
-        AdminReloadGate::Forbidden | AdminReloadGate::ForbiddenNoPairing => Err((
+        AdminReloadGate::Forbidden => Err((
             StatusCode::FORBIDDEN,
             Json(serde_json::json!({
                 "error": "Remote SOP approval is disabled. Call from localhost, or set \
-                          gateway.allow_remote_admin = true with pairing enabled, then pair."
+                          gateway.allow_remote_admin = true to allow remote approval."
             })),
         )),
     }

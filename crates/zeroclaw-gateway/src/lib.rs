@@ -3936,6 +3936,10 @@ async fn handle_admin_shutdown(
 /// Authorization decision for `POST /admin/reload`, derived purely from the
 /// caller's loopback status, the `gateway.allow_remote_admin` flag, and
 /// whether pairing is enabled.
+///
+/// When pairing is disabled and `allow_remote_admin` is set, the operator has
+/// explicitly opted into unauthenticated remote reload (e.g. behind a VPN or
+/// Tailscale where the network layer provides authentication).
 #[derive(Debug, PartialEq, Eq)]
 enum AdminReloadGate {
     /// Loopback caller (the CLI) — allow without further checks.
@@ -3945,19 +3949,14 @@ enum AdminReloadGate {
     RequireAuth,
     /// Non-loopback caller, not opted in — reject.
     Forbidden,
-    /// Non-loopback caller opted in, but pairing is disabled — reject rather
-    /// than allow an unauthenticated remote reload. `require_auth` is a no-op
-    /// when pairing is off, so without this guard `allow_remote_admin` would
-    /// expose reload to anonymous remote callers.
-    ForbiddenNoPairing,
 }
 
 /// Pure gate decision for `/admin/reload`. Auth enforcement (for the
 /// `RequireAuth` case) is handled separately by the caller.
 ///
-/// Remote access requires *both* `allow_remote_admin` and pairing: opting in
-/// without pairing yields `ForbiddenNoPairing`, never an unauthenticated
-/// allow.
+/// Remote access with pairing enabled requires bearer auth. With pairing
+/// disabled, `allow_remote_admin` alone is sufficient — the operator has
+/// chosen to trust the network layer.
 fn admin_reload_gate(
     is_loopback: bool,
     allow_remote_admin: bool,
@@ -3970,17 +3969,18 @@ fn admin_reload_gate(
     } else if require_pairing {
         AdminReloadGate::RequireAuth
     } else {
-        AdminReloadGate::ForbiddenNoPairing
+        AdminReloadGate::Allow
     }
 }
 
 /// POST /admin/reload — reload the daemon in place.
 ///
 /// Loopback callers (the CLI) are always allowed. Non-loopback callers are
-/// rejected unless `gateway.allow_remote_admin` is enabled *and* pairing is
-/// on, in which case the request must also pass pairing authentication
-/// (`require_auth`). Opting in with pairing disabled is rejected rather than
-/// allowing an unauthenticated remote reload.
+/// rejected unless `gateway.allow_remote_admin` is enabled. When pairing is
+/// on, the request must also pass pairing authentication (`require_auth`).
+/// When pairing is off but `allow_remote_admin` is set, the operator has
+/// explicitly opted into unauthenticated remote reload (e.g. behind a VPN
+/// or Tailscale).
 ///
 /// Sends `true` on the reload channel the daemon owns. The daemon's main
 /// wait loop sees the change, returns `DaemonExit::Reload`, and the outer
@@ -4002,9 +4002,9 @@ async fn handle_admin_reload(
     headers: HeaderMap,
 ) -> Result<impl IntoResponse, (StatusCode, Json<serde_json::Value>)> {
     // Loopback (the CLI) is always allowed. A non-loopback caller is rejected
-    // unless the operator opted in via `gateway.allow_remote_admin`, and even
-    // then must pass pairing auth — which requires pairing to be enabled, so
-    // opting in without pairing is rejected rather than left unauthenticated.
+    // unless the operator opted in via `gateway.allow_remote_admin`. With
+    // pairing enabled the caller must also pass bearer auth; without pairing,
+    // the operator has chosen to trust the network layer.
     let allow_remote = state.config.read().gateway.allow_remote_admin;
     // Source pairing status from the guard `require_auth` consults, not the
     // raw config field, so the gate's `RequireAuth` decision can never
@@ -4018,20 +4018,8 @@ async fn handle_admin_reload(
                 StatusCode::FORBIDDEN,
                 Json(serde_json::json!({
                     "error": "Remote admin reload is disabled. Call from localhost, \
-                              or set gateway.allow_remote_admin = true (with pairing \
-                              enabled, then pair) to allow authenticated remote reloads."
-                })),
-            ));
-        }
-        AdminReloadGate::ForbiddenNoPairing => {
-            return Err((
-                StatusCode::FORBIDDEN,
-                Json(serde_json::json!({
-                    "error": "Remote admin reload requires pairing. \
-                              gateway.allow_remote_admin is enabled but \
-                              gateway.require_pairing is off, so remote callers \
-                              cannot be authenticated. Enable require_pairing, or \
-                              call /admin/reload from localhost."
+                              or set gateway.allow_remote_admin = true to allow \
+                              remote reloads."
                 })),
             ));
         }
@@ -7435,12 +7423,12 @@ mod tests {
     }
 
     #[test]
-    fn admin_reload_gate_remote_opt_in_without_pairing_is_rejected() {
-        // Opting in with pairing off cannot authenticate the caller, so the
-        // request is rejected rather than allowed anonymously.
+    fn admin_reload_gate_remote_opt_in_without_pairing_is_allowed() {
+        // Opting in with pairing off trusts the network layer (e.g. VPN /
+        // Tailscale) to authenticate the caller.
         assert_eq!(
             admin_reload_gate(false, true, false),
-            AdminReloadGate::ForbiddenNoPairing
+            AdminReloadGate::Allow
         );
     }
 
@@ -7453,8 +7441,8 @@ mod tests {
     // ── handle_admin_reload route-level tests ─────────────────────
     // Beyond the pure `admin_reload_gate` policy tests, these exercise the
     // real handler path (ConnectInfo + HeaderMap + PairingGuard + config),
-    // proving `allow_remote_admin` cannot expose an unauthenticated remote
-    // reload and that a valid paired token is required and sufficient.
+    // proving that remote reload respects `allow_remote_admin` and that a
+    // valid paired token is required when pairing is on.
 
     /// Build an `AppState` for `handle_admin_reload`: controls
     /// `gateway.allow_remote_admin`, pairing (and its tokens), and wires a
