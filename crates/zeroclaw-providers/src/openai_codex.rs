@@ -576,7 +576,7 @@ fn extract_responses_tool_calls(response: &ResponsesResponse) -> Vec<ProviderToo
                     .map(ToString::to_string)
                     .unwrap_or_else(|| uuid::Uuid::new_v4().to_string()),
                 name,
-                arguments,
+                arguments: crate::tool_args::sanitize_tool_arguments(&arguments),
                 extra_content: None,
             })
         })
@@ -788,7 +788,7 @@ pub(crate) fn process_responses_stream_event(
                         .or(pending.item_id)
                         .unwrap_or_else(|| uuid::Uuid::new_v4().to_string()),
                     name,
-                    arguments: pending.arguments,
+                    arguments: crate::tool_args::sanitize_tool_arguments(&pending.arguments),
                     extra_content: None,
                 };
                 if let Some(tool_call) = emit_tool_call(state, tool_call) {
@@ -813,11 +813,9 @@ pub(crate) fn process_responses_stream_event(
                                     .unwrap_or_default()
                                     .to_string(),
                                 name: name.to_string(),
-                                arguments: item
-                                    .get("arguments")
-                                    .and_then(Value::as_str)
-                                    .unwrap_or_default()
-                                    .to_string(),
+                                arguments: crate::tool_args::sanitize_tool_arguments(
+                                    item.get("arguments").and_then(Value::as_str).unwrap_or_default(),
+                                ),
                                 extra_content: None,
                             };
                             if let Some(tool_call) = emit_tool_call(state, tool_call) {
